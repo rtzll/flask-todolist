@@ -4,18 +4,38 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_LOCKED: "1"
+  UV_MANAGED_PYTHON: "1"
+  UV_PYTHON: "3.14.11"
+
 jobs:
   test:
+    name: test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: true
-      - name: Install Python
-        run: uv python install 3.14
+          version: "0.14.0"
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+          require-checksums: true
+          enable-cache: false
       - name: Install dependencies
         run: uv sync --locked --dev
+      - name: Audit workflows and dependency automation
+        run: uv run zizmor --offline --strict-collection --pedantic .github .pre-commit-config.yaml
       - name: Ruff format check
         run: uv run ruff format --check .
       - name: Ruff lint
@@ -26,3 +46,21 @@ jobs:
         run: uv run deptry .
       - name: Run tests
         run: uv run pytest -v
+
+  docker:
+    name: docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build production image and check startup offline
+        run: |
+          docker compose build todolist
+          docker run --rm --network none -e SECRET_KEY=ci-only -e FLASK_APP=todolist.py todolist \
+            sh -c 'flask db upgrade && gunicorn --check-config todolist:app'
+      - name: Test the development image
+        run: |
+          docker compose --profile test build tests
+          docker compose --profile test run --rm --no-deps tests

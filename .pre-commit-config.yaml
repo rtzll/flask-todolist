@@ -1,15 +1,30 @@
 repos:
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+  - repo: local
     hooks:
       - id: trailing-whitespace
+        name: Trim trailing whitespace
+        language: system
+        entry: uv run --locked trailing-whitespace-fixer
+        types: [text]
       - id: end-of-file-fixer
+        name: Fix end of files
+        language: system
+        entry: uv run --locked end-of-file-fixer
+        types: [text]
       - id: check-yaml
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.8
-    hooks:
+        name: Check YAML
+        language: system
+        entry: uv run --locked check-yaml
+        types: [yaml]
       - id: ruff-check
-        args: [--fix]
+        name: Ruff lint
+        language: system
+        entry: uv run --locked ruff check --fix --force-exclude
+        types_or: [python, pyi, jupyter]
         exclude: migrations
       - id: ruff-format
+        name: Ruff format
+        language: system
+        entry: uv run --locked ruff format --force-exclude
+        types_or: [python, pyi, jupyter]
         exclude: migrations

@@ -8,59 +8,64 @@ set dotenv-load := false
 default:
     @just --list
 
-# Run the full local CI gate (lint, format, typecheck, deps, test)
+# Run the full local CI gate (security, lint, format, typecheck, deps, test)
 check:
+    just security
     just lint
     just format-check
     just typecheck
     just deps
     just test
 
+# Check workflow permissions, dependency updates, and hooks
+security:
+    uv run --locked zizmor --offline --strict-collection --pedantic .github .pre-commit-config.yaml
+
 # Run the test suite
 test:
-    uv run pytest -v
+    uv run --locked pytest -v
 
 # Run ruff linter
 lint:
-    uv run ruff check .
+    uv run --locked ruff check .
 
 # Run ruff linter with auto-fix
 fix:
-    uv run ruff check --fix .
-    uv run ruff format .
+    uv run --locked ruff check --fix .
+    uv run --locked ruff format .
 
 # Check formatting without modifying files
 format-check:
-    uv run ruff format --check .
+    uv run --locked ruff format --check .
 
 # Format all files
 format:
-    uv run ruff format .
+    uv run --locked ruff format .
 
 # Run ty type checker
 typecheck:
-    uv run ty check
+    uv run --locked ty check
 
 # Run deptry dependency check
 deps:
-    uv run deptry .
+    uv run --locked deptry .
 
 # Upgrade all dependencies and sync
 update:
     uv lock --upgrade
-    uv sync
+    uv sync --locked
 
 # Run the Flask development server
 run:
-    APP_CONFIG=development uv run flask run
+    APP_CONFIG=development uv run --locked flask run
 
 # Open a Flask shell
 shell:
-    uv run flask shell
+    uv run --locked flask shell
 
-# Fill the database with fake data
+# Replace all data in the development database with sample data
 db:
-    uv run flask fill-db
+    APP_CONFIG=development uv run --locked flask fill-db
 
 # Clean generated/cache directories
 clean:
