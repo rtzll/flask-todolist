@@ -1,7 +1,7 @@
 import random
-from datetime import UTC, datetime
+from datetime import UTC
 
-import forgery_py
+from faker import Faker
 from sqlalchemy import select
 
 from app import db
@@ -10,18 +10,20 @@ from app.models import Todo, TodoList, User
 
 class FakeGenerator:
     def __init__(self):
+        self.fake = Faker()
         # in case the tables haven't been created already
         db.drop_all()
         db.create_all()
 
     def generate_fake_date(self):
-        return datetime.combine(forgery_py.date.date(True), datetime.now(UTC).time())
+        return self.fake.date_time_between(start_date="-1y", tzinfo=UTC)
 
     def generate_fake_users(self, count):
         for _ in range(count):
+            username = self.fake.unique.user_name()
             User(
-                email=forgery_py.internet.email_address(),
-                username=forgery_py.internet.user_name(True),
+                email=f"{username}@example.com",
+                username=username,
                 password="correcthorsebatterystaple",
                 member_since=self.generate_fake_date(),
             ).save()
@@ -32,7 +34,7 @@ class FakeGenerator:
         assert users != []
         for _ in range(count):
             TodoList(
-                title=forgery_py.forgery.lorem_ipsum.title(),
+                title=self.fake.sentence(nb_words=4),
                 creator=random.choice(users).username,
                 created_at=self.generate_fake_date(),
             ).save()
@@ -43,11 +45,8 @@ class FakeGenerator:
         assert todolists != []
         for _ in range(count):
             todolist = random.choice(todolists)
-            description = forgery_py.forgery.lorem_ipsum.words()
-            if isinstance(description, list):
-                description = " ".join(description)
             todo = Todo(
-                description=description,
+                description=self.fake.sentence(nb_words=6),
                 todolist_id=todolist.id,
                 creator=todolist.creator,
                 created_at=self.generate_fake_date(),
