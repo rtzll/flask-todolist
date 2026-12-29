@@ -22,7 +22,6 @@ dependencies = [
 dev = [
     "deptry>=0.25.1",
     "faker>=40.83.0",
-    "forgerypy==0.1",
     "pre-commit-hooks>=6.0.0",
     "prek>=0.6.2",
     "pytest>=9.2.0",
@@ -35,14 +34,14 @@ dev = [
 
 [tool.uv]
 exclude-newer = "3d"
+no-build = true
 
 [tool.deptry.per_rule_ignores]
 DEP002 = ["email-validator", "gunicorn"]
-DEP004 = ["pytest", "faker", "forgery_py"]
+DEP004 = ["pytest", "faker"]
 
 [tool.deptry.package_module_name_map]
 python-dotenv = "dotenv"
-forgerypy = "forgery_py"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

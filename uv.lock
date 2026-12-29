@@ -193,7 +193,6 @@ dependencies = [
 dev = [
     { name = "deptry" },
     { name = "faker" },
-    { name = "forgerypy" },
     { name = "pre-commit-hooks" },
     { name = "prek" },
     { name = "pytest" },
@@ -224,7 +223,6 @@ requires-dist = [
 dev = [
     { name = "deptry", specifier = ">=0.25.1" },
     { name = "faker", specifier = ">=40.83.0" },
-    { name = "forgerypy", specifier = "==0.1" },
     { name = "pre-commit-hooks", specifier = ">=6.0.0" },
     { name = "prek", specifier = ">=0.6.2" },
     { name = "pytest", specifier = ">=9.2.0" },
@@ -248,12 +246,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/91/f1/605a56d4ea217b307
 wheels = [
     { url = "https://files.pythonhosted.org/packages/14/d2/97adf2ec7af95522573e6dd5493ee84792d0fbfb2def010c4a581b8d6e5e/flask_wtf-1.3.0-py3-none-any.whl", hash = "sha256:dc5e3a4ce97f75c47bf6c1c72ad2c3b7bdf579a2ed13aebcc5d3d81fe2571160", size = 13959, upload-time = "2026-04-23T07:41:53.828Z" },
 ]
-
-[[package]]
-name = "forgerypy"
-version = "0.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/de/66/8a29d7163b528d2d5c3ccc98e621959723b7eeb010e38c11f1404313e2b7/ForgeryPy-0.1.tar.gz", hash = "sha256:c5968979f57068cf153156bc8b940a4670ac7059487ed7b9bb03995d79c0f552", size = 27180, upload-time = "2012-07-12T20:33:54.74Z" }
 
 [[package]]
 name = "gunicorn"
