@@ -1,3 +1,12 @@
+/* @fontsource-variable/raleway 6.0.0, SIL OFL 1.1 (../fonts/OFL.txt) */
+@font-face {
+  font-family: Raleway;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/raleway-latin.woff2") format("woff2");
+}
+
 .open-todos ul,
 .finished-todos ul {
   list-style: none;
