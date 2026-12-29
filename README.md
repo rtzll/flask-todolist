@@ -72,14 +72,19 @@ it.)
 
 Use uv 0.14.0 or later. This project installs wheels only and waits three
 days before resolving new releases. Run `just update`, review the `uv.lock`
-diff, then run `just check`. Dependabot checks for Python, GitHub Actions
-and Docker updates weekly with a seven-day cooldown for version updates.
+diff, then run `just check`. Dependabot checks Python packages, GitHub
+Actions and the Python base image weekly with a seven-day cooldown for
+version updates.
 
 `just security` runs zizmor offline on CI, Dependabot and the Git hooks.
 To install the hooks locally, run `uv run --locked prek install`.
-When changing uv in CI, update its version and Linux x86-64 archive
-checksum together. Keep the Python and uv images in `Dockerfile` pinned
-by digest. CI tests both images with networking disabled after the build.
+
+Dependabot cannot verify release dates on `ghcr.io`. Update uv manually
+once the stable release and image are at least seven days old. Verify the
+Linux x86-64 archive checksum and the multi-platform image digest, then
+update the version and pins in `.github/workflows/ci.yml` and `Dockerfile`
+together. CI checks the production image and runs the development image's
+tests with networking disabled after the build.
 
 ## Extensions
 
