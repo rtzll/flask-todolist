@@ -18,6 +18,10 @@ updates:
       prefix: chore(deps)
   - package-ecosystem: docker
     directory: /
+    # Dependabot skips cooldowns on GHCR. Review the uv image together
+    # with the matching CI archive checksum (see README).
+    allow:
+      - dependency-name: python
     schedule:
       interval: weekly
     cooldown:
