@@ -13,7 +13,9 @@ https://github.com/rtzll/django-todolist
 
 ## Explore
 
-Try it out!
+**What happens when you check off a todo?**
+
+[Checkbox](app/templates/todolist.html#L30) → [jQuery](app/static/js/todolist.js#L37) → [Flask API](app/api/views.py#L157) → [SQLAlchemy](app/models.py#L266)
 
 ### Docker
 
