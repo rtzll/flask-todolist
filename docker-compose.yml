@@ -2,24 +2,24 @@ services:
   todolist:
     container_name: todolist
     image: todolist
-    build: 
+    build:
       context: .
       target: base
-    env_file: 
+    env_file:
       - .env
     environment:
       APP_CONFIG: production
     command: >
-      sh -c "uv run --no-dev flask db upgrade && uv run --no-dev gunicorn todolist:app -w 2 -b :8000"
+      sh -c "flask db upgrade && exec gunicorn todolist:app -w 2 -b :8000"
     ports:
       - "8000:8000"
   tests:
     container_name: todolist-tests
+    network_mode: none
     image: todolist-dev
     build:
       context: .
       target: dev
     profiles:
       - test
-    command: >
-      sh -c "uv run pytest -v"
+    command: pytest -v
